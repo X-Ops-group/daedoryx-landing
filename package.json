@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "check": "node --check demo-policy.js && node --check demo.js && node --check model.mjs && node --check app.mjs && node --check present.mjs && node --check waitlist.mjs && node --check scripts/validate-site.mjs && node --test tests/*.test.mjs && node scripts/validate-site.mjs",
-    "offline": "node scripts/build-offline.mjs"
+    "offline": "node scripts/build-offline.mjs",
+    "build": "node scripts/build-site.mjs"
   }
 }
