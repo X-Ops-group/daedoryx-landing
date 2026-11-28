@@ -122,3 +122,18 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:4px;
 @media(max-width:900px){.security-path-node{min-height:220px}.security-explorer-header{flex-wrap:wrap}.security-explorer-bottom{display:block}.security-explorer-bottom p{text-align:left;max-width:100%;margin-top:10px}}
 @media(max-width:740px){.hero-security-proposition{font-size:11px}.security-dual-grid{grid-template-columns:1fr}.security-domain-card{min-height:265px}.security-path{grid-template-columns:1fr;gap:7px}.security-path-node{min-height:0}.security-path-connector{height:20px;transform:rotate(90deg)}.security-threats{gap:7px}.security-threat{font-size:11px;padding:9px}.security-principle{align-items:flex-start;flex-wrap:wrap;padding:17px}.security-principle-mark{font-size:26px}.security-principle>div{flex-basis:calc(100% - 50px)}.security-principle .text-link{margin-left:46px}.security-counter-label{font-size:9px}.security-explorer-bottom>div{gap:8px}}
 @media(prefers-reduced-motion:reduce){.security-domain-card,.security-threat,.security-path-node{transition:none}}
+
+/* Utilidades: antes eran style="" inline, bloqueados por la CSP (style-src sin unsafe-inline). */
+.u-0466783{width:100%}
+.u-049916e{font-family:var(--display);font-size:clamp(39px,6vw,76px);line-height:1.1;letter-spacing:-.05em;margin:26px 0}
+.u-252197b{grid-template-columns:repeat(3,minmax(0,1fr))}
+.u-2602431{border-top:1px solid var(--line);padding-top:25px;margin-top:45px}
+.u-343f899{border-top:1px solid var(--line);padding-top:25px;margin-top:35px}
+.u-68439aa{max-width:880px;padding-top:95px;padding-bottom:130px}
+.u-6a010f7{margin-top:25px}
+.u-765d57b{max-width:560px}
+.u-c7ae2c5{color:#9aafc2;font-size:17px;line-height:1.85}
+.u-ed923cd{font-family:var(--display)}
+.u-eedbac9{color:#9bafc2}
+.u-f7e1381{width:84.25%}
+.u-f93d128{position:absolute;left:-9999px}

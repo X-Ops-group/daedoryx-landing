@@ -44,6 +44,13 @@ const lenses = {
     metricLabel: 'SECURITY DOMAINS'
   }
 };
+const lensesEs = {
+  CEO: {label: 'CEO / IMPACTO EN EL NEGOCIO', title: '¿Y si tus equipos pudieran recuperar capacidad?', body: 'Explora el valor anual del tiempo que podría dedicarse a trabajo de más impacto, antes de validar la adopción y la realización de beneficios.', caption: 'Valor de capacidad ilustrativo, no ingresos ni ahorro de caja', metricLabel: 'VALOR ANUAL DE CAPACIDAD'},
+  CFO: {label: 'CFO / EFICIENCIA DEL CAPITAL', title: 'Construye una hipótesis financiera que puedas cuestionar.', body: 'Compara el valor de capacidad estimado con tus costes operativos anuales supuestos. Es un ROI condicional si se captura todo el valor modelado.', caption: 'ROI condicional del modelo; no es rendimiento financiero verificado', metricLabel: 'ROI ANUAL MODELADO'},
+  CIO: {label: 'CIO / MODELO OPERATIVO', title: 'Mira dónde podría cambiar el trabajo de la empresa.', body: 'Modela cuánto del tiempo total de trabajo podría liberarse con una adopción acotada, manteniendo el control sobre los sistemas de la empresa.', caption: 'Proporción del tiempo base de trabajo según los supuestos', metricLabel: 'TIEMPO POTENCIALMENTE LIBERADO'},
+  CTO: {label: 'CTO / CAPACIDAD DE INGENIERÍA', title: 'Transforma el rendimiento, no solo las herramientas.', body: 'Evalúa el tiempo que podría volver a ingeniería u operaciones. Es capacidad disponible, no una afirmación sobre funcionalidades entregadas ni ganancias de productividad.', caption: 'Horas anuales de capacidad según los supuestos', metricLabel: 'TIEMPO POTENCIALMENTE LIBERADO'},
+  CISO: {label: 'CISO / ARQUITECTURA DE DOBLE SEGURIDAD', title: 'Protege la empresa y a su fuerza de trabajo de IA.', body: 'Las operaciones de la empresa y los agentes autónomos presentan superficies de ataque distintas. Ambas requieren identidad, autoridad aplicable, contención, monitorización y respuesta.', caption: 'Seguridad empresarial + seguridad de agentes; dominios conceptuales', metricLabel: 'DOMINIOS DE SEGURIDAD'}
+};
 const phases = [
   {crumb: 'INTELLIGENCE', title: 'Turn intent into structured work.', desc: 'A request becomes a scoped task with context, constraints, and a clear intended outcome.', input: 'Enterprise request', main: 'Intent + context'},
   {crumb: 'ORCHESTRATION', title: 'Coordinate specialized agents.', desc: 'Route a task through the right capabilities and orchestrate dependencies instead of multiplying isolated assistants.', input: 'Structured work', main: 'Agent orchestration'},
@@ -98,7 +105,6 @@ const spanish = {
   'contact.deck': 'Abrir presentación ejecutiva',
   'pillars.title': 'Tres pilares de la <em>autonomía gobernada.</em>',
   'pillars.desc': 'Juicio humano, gobernanza agéntica segura e inteligencia de negocio medible, diseñados para funcionar como un solo modelo operativo.',
-  'pillars.h1': 'Human-in-the-loop',
   'pillars.p1': 'Las decisiones críticas siguen en manos de personas responsables. Los agentes proponen; las personas aprueban lo importante.',
   'pillars.h2': 'Seguridad y gobernanza agéntica',
   'pillars.p2': 'Identidad, políticas y límites de aprobación diseñados para limitar la acción autónoma antes de ejecutarla.',
@@ -122,7 +128,8 @@ const spanish = {
   'waitlist.desc': 'Recibe novedades de la vista previa privada de Daedoryx. Sin spam ni rastreadores de marketing.',
   'nav.pillars': 'Pilares',
   'nav.enterprise': 'Capa empresarial',
-  'nav.waitlist': 'Lista de espera'
+  'nav.waitlist': 'Lista de espera',
+  'pillars.h1': 'Humano en el bucle'
 };
 const originalMarkup = new Map(Array.from(document.querySelectorAll('[data-t]')).map((el) => [el, el.innerHTML]));
 const htmlKeys = new Set(['security.title','platform.title','impact.title','solutions.title','gov.title','deploy.title','contact.title','pillars.title','enterprise.title','waitlist.title']);
@@ -186,7 +193,7 @@ function updateScenario() {
     const progress = (n - min) / (max - min) * 100;
     input.style.background = 'linear-gradient(90deg, #6ee5ee ' + progress + '%, #32465c ' + progress + '%)';
   }
-  const lens = lenses[activeLens];
+  const lens = currentLang === 'es' ? {...lenses[activeLens], ...lensesEs[activeLens]} : lenses[activeLens];
   $('lens-label').textContent = lens.label;
   $('lens-headline').textContent = lens.title;
   $('lens-body').textContent = lens.body;
@@ -202,9 +209,9 @@ function updateScenario() {
   $('scenario-hours').textContent = formatInteger(s.scenarioMonthlyHours) + ' h';
   $('baseline-bar').style.width = '100%';
   $('scenario-bar').style.width = (100 - s.shareReleased) + '%';
-  $('workload-caption').textContent = formatInteger(s.releasedMonthlyHours) + ' hours / month potentially released';
+  $('workload-caption').textContent = formatInteger(s.releasedMonthlyHours) + (currentLang === 'es' ? ' horas / mes potencialmente liberadas' : ' hours / month potentially released');
   const shareLink = $('send-to-deck');
-  if (shareLink) shareLink.href = 'present.html?' + new URLSearchParams(s.assumptions).toString() + '#slide-4';
+  if (shareLink) shareLink.href = '/present.html?' + new URLSearchParams(s.assumptions).toString() + '#slide-4';
   for (const button of document.querySelectorAll('.exec-tab')) {
     const selected = button.dataset.lens === activeLens;
     button.classList.toggle('active',selected);
