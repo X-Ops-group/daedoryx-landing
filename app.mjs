@@ -95,10 +95,37 @@ const spanish = {
   'deploy.desc': 'Diseñada para los requisitos de tu organización. Explora posibles opciones de despliegue en nube, híbrido y privado.',
   'contact.title': 'Tu empresa necesita operaciones inteligentes. <em>Y seguridad para cada acción.</em>',
   'contact.desc': 'Trae un caso de seguridad empresarial o de agentes. Definiremos controles, integraciones y evidencias antes de prometer resultados.',
-  'contact.deck': 'Abrir presentación ejecutiva'
+  'contact.deck': 'Abrir presentación ejecutiva',
+  'pillars.title': 'Tres pilares de la <em>autonomía gobernada.</em>',
+  'pillars.desc': 'Juicio humano, gobernanza agéntica segura e inteligencia de negocio medible, diseñados para funcionar como un solo modelo operativo.',
+  'pillars.h1': 'Human-in-the-loop',
+  'pillars.p1': 'Las decisiones críticas siguen en manos de personas responsables. Los agentes proponen; las personas aprueban lo importante.',
+  'pillars.h2': 'Seguridad y gobernanza agéntica',
+  'pillars.p2': 'Identidad, políticas y límites de aprobación diseñados para limitar la acción autónoma antes de ejecutarla.',
+  'pillars.h3': 'Inteligencia de negocio agéntica y segura',
+  'pillars.p3': 'Conocimiento contextual con evidencia trazable, diseñado para apoyar decisiones, no para sustituirlas.',
+  'enterprise.title': 'La capa empresarial.',
+  'enterprise.desc': 'Seis capacidades diseñadas para hacer gobernables las operaciones agénticas dentro de una organización real.',
+  'enterprise.c1t': 'Agentes en el directorio empresarial',
+  'enterprise.c1b': 'Un agente administrador concede a sus pares el mínimo privilegio necesario para cada tarea.',
+  'enterprise.c2t': 'Gateway de IA gobernado',
+  'enterprise.c2b': 'Un único punto de control para acceso a modelos, políticas y enrutamiento.',
+  'enterprise.c3t': 'Trazabilidad LLM de extremo a extremo',
+  'enterprise.c3b': 'Entradas, decisiones y resultados conservados para revisión y auditoría.',
+  'enterprise.c4t': 'Coste por agente, flujo y proyecto',
+  'enterprise.c4b': 'Uso atribuido al trabajo que respalda.',
+  'enterprise.c5t': 'Vista operativa en vivo',
+  'enterprise.c5b': 'Una imagen en tiempo real de lo que hacen los agentes.',
+  'enterprise.c6t': 'Conocimiento y memoria gobernados',
+  'enterprise.c6b': 'Acceso controlado al contexto organizativo a lo largo del tiempo.',
+  'waitlist.title': 'Únete a la lista de espera de la vista previa privada.',
+  'waitlist.desc': 'Recibe novedades de la vista previa privada de Daedoryx. Sin spam ni rastreadores de marketing.',
+  'nav.pillars': 'Pilares',
+  'nav.enterprise': 'Capa empresarial',
+  'nav.waitlist': 'Lista de espera'
 };
 const originalMarkup = new Map(Array.from(document.querySelectorAll('[data-t]')).map((el) => [el, el.innerHTML]));
-const htmlKeys = new Set(['security.title','platform.title','impact.title','solutions.title','gov.title','deploy.title','contact.title']);
+const htmlKeys = new Set(['security.title','platform.title','impact.title','solutions.title','gov.title','deploy.title','contact.title','pillars.title','enterprise.title','waitlist.title']);
 
 function setLanguage(lang) {
   currentLang = lang === 'es' ? 'es' : 'en';

@@ -19,6 +19,7 @@ jobs:
         run: |
           node --check model.mjs
           node --check app.mjs
+          node --check waitlist.mjs
           node --check demo-policy.js
           node --check demo.js
           node --check security.mjs
