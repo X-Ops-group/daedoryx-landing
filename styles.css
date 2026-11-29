@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--bg:#080d16;--bg2:#0b121f;--panel:#101927;--panel2:#111d2c;--ink:#eef5ff;--muted:#8a98ac;--subtle:#5f7189;--line:rgba(159,188,223,.14);--line2:rgba(160,193,232,.24);--accent:#72ecf1;--accent2:#9d8aff;--lime:#8effbb;--font:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--display:'Space Grotesk','DM Sans',sans-serif;--radius:18px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:95px}
+html{scroll-behavior:smooth;scroll-padding-top:95px;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(132,156,190,.085) .7px,transparent .7px);background-size:22px 22px;opacity:.36;z-index:-1}
 [hidden]{display:none!important}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}a,button,input,select{outline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -127,7 +127,6 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:4px;
 /* Utilidades: antes eran style="" inline, bloqueados por la CSP (style-src sin unsafe-inline). */
 .u-0466783{width:100%}
 .u-049916e{font-family:var(--display);font-size:clamp(39px,6vw,76px);line-height:1.1;letter-spacing:-.05em;margin:26px 0}
-.u-252197b{grid-template-columns:repeat(3,minmax(0,1fr))}
 .u-2602431{border-top:1px solid var(--line);padding-top:25px;margin-top:45px}
 .u-343f899{border-top:1px solid var(--line);padding-top:25px;margin-top:35px}
 .u-68439aa{max-width:880px;padding-top:95px;padding-bottom:130px}
