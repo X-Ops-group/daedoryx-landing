@@ -12,7 +12,7 @@ button:disabled{cursor:not-allowed;opacity:.55}::selection{background:#78ecf1;co
 .site-header{position:sticky;top:0;z-index:90;background:rgba(8,13,22,.76);border-bottom:1px solid rgba(183,210,242,.095);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .nav-shell{height:83px;display:flex;align-items:center;justify-content:space-between;gap:28px}
 .brand{display:inline-flex;align-items:center;gap:11px;flex:none}
-.brand-symbol{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;color:var(--accent)}.brand-symbol svg{width:36px;height:36px;filter:drop-shadow(0 0 12px #63ebf455)}.brand-name{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.2em;white-space:nowrap}.brand-dot{color:var(--accent)}
+.brand-symbol{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;color:var(--accent)}.brand-symbol svg{width:36px;height:36px;filter:drop-shadow(0 0 12px #63ebf455)}.brand-name{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.2em;white-space:nowrap}.brand-dot{color:var(--accent)}.brand-logo{height:32px;width:auto;display:block;object-fit:contain}
 .desktop-nav{display:flex;align-items:center;gap:clamp(16px,2.1vw,33px);margin-left:auto}
 .desktop-nav a{font-size:12px;font-weight:700;color:#9aa9bd;transition:color .2s;white-space:nowrap}.desktop-nav a:hover{color:var(--ink)}
 .nav-actions{display:flex;align-items:center;gap:16px}.language-switch{padding:5px 7px;background:none;border:0;color:#b0c3d5;font-size:12px;font-weight:700;letter-spacing:.08em}.language-switch:hover{color:var(--accent)}

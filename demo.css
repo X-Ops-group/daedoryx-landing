@@ -42,6 +42,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible
 .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; letter-spacing: -.055em; white-space: nowrap; }
 .mark { width: 33px; height: 33px; color: var(--cyan); display: flex; }
 .mark svg { width: 100%; height: 100%; }
+.brand-logo { height: 28px; width: auto; display: block; object-fit: contain; }
 .brand-point { color: var(--cyan); margin-left: -8px; }
 .header-divider { height: 24px; width: 1px; background: var(--edge); }
 .header-product { color: #c9d9e6; font-size: 10px; font-weight: 800; letter-spacing: .17em; white-space: nowrap; }

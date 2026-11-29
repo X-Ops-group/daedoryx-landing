@@ -2,7 +2,7 @@
 .presentation-body::before{opacity:.24}
 .presentation-shell{width:100%;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .deck-header{flex:none;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:10px clamp(18px,3.3vw,65px);border-bottom:1px solid var(--line);background:rgba(8,13,22,.94);position:relative;z-index:10}
-.deck-header .brand-name{font-size:18px}.deck-header-center{font-family:monospace;font-size:10px;font-weight:700;letter-spacing:.12em;color:#8aa4b9;display:flex;align-items:center;gap:12px}.deck-separator{color:#4d657f}
+.deck-header .brand-logo{height:32px;width:auto;display:block}.deck-header-center{font-family:monospace;font-size:10px;font-weight:700;letter-spacing:.12em;color:#8aa4b9;display:flex;align-items:center;gap:12px}.deck-separator{color:#4d657f}
 .deck-actions{display:flex;align-items:center;gap:9px}.deck-action,.deck-close{background:rgba(28,42,60,.65);border:1px solid #354d63;border-radius:5px;padding:9px 12px;font-family:monospace;font-size:10px;letter-spacing:.04em;font-weight:700;color:#a6d3de}.deck-action:hover,.deck-close:hover{border-color:var(--accent);color:#fff}.deck-close{color:#dbe8f4}
 .slide-stage{position:relative;flex:1;min-height:0;overflow:hidden}
 .slide{position:absolute;inset:0;padding:clamp(10px,1.7vw,32px);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(16px) scale(.995);transition:opacity .34s ease,transform .34s ease,visibility .34s;overflow-y:auto;overscroll-behavior:contain}
