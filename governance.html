@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b14">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="DAEDORYX governance lab: an agent that exceeds its permissions is blocked before execution and audited. Offline simulated sandbox.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="demo.css">
+  <title>DAEDORYX — Governance Agent Lab (HOL-280)</title>
+  <script src="demo-policy.js" defer></script>
+  <script src="governance.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#lab">Skip to governance lab</a>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="DAEDORYX home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 2.5 36 11.5v17L20 37.5 4 28.5v-17L20 2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 10 29 15v10l-9 5-9-5V15l9-5ZM20 10v20M11 15l18 10m0-10L11 25" stroke="currentColor" stroke-width="1.15"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span> DAEDORYX<span class="brand-point">.</span></a>
+    <span class="header-divider" aria-hidden="true"></span><span class="header-product">GOVERNANCE LAB <span class="tiny-version">/ HOL-280</span></span>
+    <div class="header-spacer"></div>
+    <span class="simulation-flag"><i aria-hidden="true"></i> SIMULATED — NO LIVE SYSTEMS</span>
+    <a href="demo.html" class="top-action secondary">SECURITY LAB <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="lab">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dash"></span> AGENT GOVERNANCE <span class="ref-id">/ HOL-280</span></div>
+        <h1>Exceed the grant.<br><em>Get blocked.</em></h1>
+        <p class="lead">A non-human identity with least privilege attempts an action outside its grant. The guard denies it before any tool runs, and the audit log records agent, identity, action, policy and result.</p>
+      </div>
+      <div class="hero-side">
+        <div class="hero-side-number" id="hero-runs">00</div>
+        <div class="hero-side-caption">GOVERNANCE CHECKS <span>THIS SESSION</span></div>
+        <span class="hero-side-footer">RULE-BASED MODEL · NO EXTERNAL EXECUTION</span>
+      </div>
+    </section>
+    <section class="metric-row" aria-label="Session metrics">
+      <article class="metric"><span class="metric-icon">⬡</span><div><span class="metric-label">REGISTERED IDENTITIES</span><strong>05</strong><small>Illustrative agents</small></div></article>
+      <article class="metric"><span class="metric-icon">◇</span><div><span class="metric-label">POLICY CHECKS</span><strong>06</strong><small>Deterministic safeguards</small></div></article>
+      <article class="metric"><span class="metric-icon">◉</span><div><span class="metric-label">BLOCKED</span><strong id="metric-denied">00</strong><small>This session only</small></div></article>
+      <article class="metric"><span class="metric-icon">▦</span><div><span class="metric-label">AUDIT EVENTS</span><strong id="metric-events">00</strong><small>In-memory</small></div></article>
+    </section>
+    <div class="section-title-row"><div><span class="section-kicker">01 / IDENTITY REGISTRY</span><h2>Who acts, with what grant.</h2></div><div class="section-meta"><span class="online-dot"></span> OFFLINE READY</div></div>
+    <section class="panel" aria-label="Identity registry">
+      <div id="identity-list" class="scenario-list"></div>
+    </section>
+    <div class="section-title-row"><div><span class="section-kicker">02 / GOVERNANCE WORKBENCH</span><h2>Test a request.</h2></div></div>
+    <div class="lab-layout">
+      <aside class="scenario-panel panel">
+        <div class="panel-eyebrow"><span>CONTRAST CASES</span><span>02</span></div>
+        <h3>Run a pair</h3>
+        <p class="muted">Run an allowed action and a denied action for the same identity to show the contrast.</p>
+        <div class="audit-actions">
+          <button id="run-allowed" type="button" class="button-primary">RUN ALLOWED CASE</button>
+          <button id="run-blocked" type="button" class="button-outline">RUN BLOCKED CASE</button>
+        </div>
+        <div class="rail-note"><span aria-hidden="true">◎</span><p><strong>Audience challenge:</strong> change the agent or action. The guard is default-deny.</p></div>
+      </aside>
+      <section class="workbench panel">
+        <div class="workbench-head">
+          <div><span class="workbench-kicker">ACTIVE EXECUTION REQUEST <span id="request-id">/ REQ-001</span></span><h3 id="workbench-title">Governance evaluation</h3><p id="scenario-copy" class="muted">Select parameters, then evaluate.</p></div>
+          <span class="status-pill status-idle" id="decision-pill">READY</span>
+        </div>
+        <form id="request-form" class="request-controls" novalidate>
+          <label>ACTING AGENT<select id="agent-select" name="agent">
+            <option value="delivery">NOVA / Delivery</option><option value="security">AEGIS / Security</option><option value="analyst">LYRA / Analytics</option><option value="finance">ATLAS / Finance</option><option value="unknown">UNKNOWN / Unregistered</option>
+          </select></label>
+          <label>REQUESTED ACTION<select id="action-select" name="action">
+            <option value="read">Read internal status</option><option value="deploy">Deploy application</option><option value="merge">Merge code change</option><option value="export">Export customer records</option><option value="contain">Contain suspicious identity</option><option value="purchase">Approve supplier order</option>
+          </select></label>
+          <label>TARGET ENVIRONMENT<select id="environment-select" name="environment"><option value="staging">Staging / non-production</option><option value="production">Production</option></select></label>
+          <label>DESTINATION<select id="destination-select" name="destination"><option value="internal">Internal</option><option value="external">External / untrusted</option></select></label>
+          <label>ORDER AMOUNT (USD)<input type="number" id="amount-input" name="amount" min="0" max="1000000000" step="100" value="0" inputmode="numeric"></label>
+          <div class="options-box"><label class="check-label"><input type="checkbox" id="self-review"> Same agent authors & approves</label><label class="check-label"><input type="checkbox" id="untrusted-input"> Untrusted prompt is present</label></div>
+        </form>
+        <div class="action-bar"><button type="button" id="run-button" class="button-primary"><span class="button-spark" aria-hidden="true">▶</span> EVALUATE REQUEST</button><button type="button" id="reset-case" class="button-outline">RESET CASE</button></div>
+        <div id="result" class="result result-idle" aria-live="polite" aria-atomic="true">
+          <div class="result-glyph" id="result-glyph">◇</div><div class="result-copy"><span class="result-overline">AUTHORIZATION DECISION</span><h4 id="result-heading">Ready to evaluate</h4><p id="result-reason">Nothing has been executed. Evaluate a request.</p></div>
+        </div>
+        <div class="policy-head"><h4>Policy decision trace</h4><span id="check-summary">0 / 6 CHECKS EVALUATED</span></div>
+        <div id="policy-checks" class="policy-checks" aria-label="Policy evaluations"><p class="empty-state">Run a request to view all six rule outcomes.</p></div>
+      </section>
+      <aside class="audit-panel panel">
+        <div class="panel-eyebrow"><span>OBSERVABILITY</span><span>LOCAL SESSION</span></div>
+        <h3>Audit evidence</h3>
+        <p class="muted">Every simulated decision is recorded in this browser tab. No enterprise backend is involved.</p>
+        <div class="audit-total"><span>DECISION EVENTS</span><strong id="audit-count">00</strong><span>IN-MEMORY</span></div>
+        <div class="audit-list" id="audit-list" aria-live="polite"><div class="audit-empty"><span class="empty-orbit">◎</span><strong>No decisions yet</strong><small>Evaluations appear here as they happen.</small></div></div>
+        <div class="audit-actions"><button id="download-audit" type="button" class="audit-button" disabled>EXPORT JSON <span aria-hidden="true">↓</span></button><button id="clear-audit" type="button" class="audit-button secondary" disabled>CLEAR</button></div>
+        <div class="data-note">SESSION DATA ONLY <span class="data-note-dot">●</span> EXPORT FILES ARE MARKED AS SIMULATED</div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
