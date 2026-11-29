@@ -1,0 +1,9 @@
+site_name: daedoryx-landing
+site_description: "Landing de Daedoryx (producto empresarial sobre Holos Core)."
+repo_url: https://github.com/X-Ops-group/daedoryx-landing
+edit_uri: edit/main/docs/
+docs_dir: docs
+nav:
+  - Inicio: index.md
+plugins:
+  - techdocs-core
