@@ -63,9 +63,46 @@ function buildLabStandalone() {
   return html.length;
 }
 
+function buildGovernanceStandalone() {
+  let html = read('governance.html');
+  const code = read('demo-policy.js') + '\n' + read('governance.js');
+  new vm.Script(code, { filename: 'daedoryx-governance-offline.html' });
+  for (const script of ['<script src="demo-policy.js" defer></script>', '<script src="governance.js" defer></script>']) {
+    if (!html.includes(script)) throw new Error('Missing demo script ' + script);
+    html = html.replace(script, '');
+  }
+  if (!html.includes('<link rel="stylesheet" href="demo.css">')) throw new Error('Missing demo stylesheet');
+  html = html.replace('<link rel="stylesheet" href="demo.css">', '');
+  html = html.replaceAll('href="index.html', 'href="daedoryx-landing-offline.html');
+  html = html.replaceAll('href="demo.html', 'href="daedoryx-lab-offline.html');
+  html = html.replace('</head>', '<style>\n' + read('demo.css') + '\n</style>\n</head>');
+  html = html.replace('</body>', '<script>\n' + code + '\n</script>\n</body>');
+  write('daedoryx-governance-offline.html', html);
+  return html.length;
+}
+
+function buildBiStandalone() {
+  let html = read('bi.html');
+  const code = read('bi-policy.js') + '\n' + read('bi.js');
+  new vm.Script(code, { filename: 'daedoryx-bi-offline.html' });
+  for (const script of ['<script src="bi-policy.js" defer></script>', '<script src="bi.js" defer></script>']) {
+    if (!html.includes(script)) throw new Error('Missing demo script ' + script);
+    html = html.replace(script, '');
+  }
+  if (!html.includes('<link rel="stylesheet" href="demo.css">')) throw new Error('Missing demo stylesheet');
+  html = html.replace('<link rel="stylesheet" href="demo.css">', '');
+  html = html.replaceAll('href="index.html', 'href="daedoryx-landing-offline.html');
+  html = html.replaceAll('href="demo.html', 'href="daedoryx-lab-offline.html');
+  html = html.replace('</head>', '<style>\n' + read('demo.css') + '\n</style>\n</head>');
+  html = html.replace('</body>', '<script>\n' + code + '\n</script>\n</body>');
+  write('daedoryx-bi-offline.html', html);
+  return html.length;
+}
 const landingSize = buildStandalone('index.html','app.mjs','','daedoryx-landing-offline.html');
 const deckSize = buildStandalone('present.html','present.mjs',read('presentation.css'),'daedoryx-presentation-offline.html');
 const labSize = buildLabStandalone();
+const governanceSize = buildGovernanceStandalone();
+const biSize = buildBiStandalone();
 let privacy = read('privacy.html');
 privacy = privacy.replace(/<link rel="stylesheet" href="styles\.css"\s*\/>/,'');
 privacy = privacy.replaceAll('href="index.html','href="daedoryx-landing-offline.html');
@@ -79,6 +116,8 @@ write('README-OFFLINE.txt',[
   '2. Open daedoryx-landing-offline.html in Chrome, Edge, Safari or Firefox.',
   '3. Open daedoryx-presentation-offline.html for the 10-slide event deck.',
   '3a. Open daedoryx-lab-offline.html to test simulated agent, security, approval and audit scenarios.',
+  '3b. Open daedoryx-governance-offline.html to test an agent that exceeds its permissions (blocked and audited).',
+  '3c. Open daedoryx-bi-offline.html to query synthetic data with permission-aware answers and citations.',
   '4. The landing can transfer a customized executive scenario to the deck.',
   '5. Use arrow keys, F for fullscreen, P for print/save as PDF.',
   '6. No live backend, metrics service, account system, lead delivery or real tool execution exists.',
@@ -87,4 +126,4 @@ write('README-OFFLINE.txt',[
   '8. All fonts fall back to system fonts offline. No HTTP server is required.',
   ''
 ].join('\n'));
-console.log('Generated offline landing ('+landingSize+' chars), event deck ('+deckSize+' chars), and interactive lab ('+labSize+' chars).');
+console.log('Generated offline landing ('+landingSize+' chars), event deck ('+deckSize+' chars), interactive lab ('+labSize+' chars), governance lab ('+governanceSize+' chars), and secure BI lab ('+biSize+' chars).');

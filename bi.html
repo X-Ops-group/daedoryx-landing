@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b14">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="DAEDORYX secure BI lab: permission-aware answers over a synthetic dataset, with citations and approval-gated actions. Offline simulated sandbox.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="demo.css">
+  <title>DAEDORYX — Secure BI Lab (HOL-281)</title>
+  <script src="bi-policy.js" defer></script>
+  <script src="bi.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#lab">Skip to BI lab</a>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="DAEDORYX home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 2.5 36 11.5v17L20 37.5 4 28.5v-17L20 2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M20 10 29 15v10l-9 5-9-5V15l9-5ZM20 10v20M11 15l18 10m0-10L11 25" stroke="currentColor" stroke-width="1.15"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span> DAEDORYX<span class="brand-point">.</span></a>
+    <span class="header-divider" aria-hidden="true"></span><span class="header-product">SECURE BI LAB <span class="tiny-version">/ HOL-281</span></span>
+    <div class="header-spacer"></div>
+    <span class="simulation-flag"><i aria-hidden="true"></i> SIMULATED — SYNTHETIC DATA ONLY</span>
+    <a href="demo.html" class="top-action secondary">SECURITY LAB <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="lab">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dash"></span> SECURE BI <span class="ref-id">/ HOL-281</span></div>
+        <h1>Ask the data.<br><em>See only what you may.</em></h1>
+        <p class="lead">A synthetic dataset is queried by two identities with different scopes. Answers include citations to synthetic record IDs; customer detail is hidden from the analyst. A proposed follow-up action stays pending until approved.</p>
+      </div>
+      <div class="hero-side">
+        <div class="hero-side-number" id="hero-runs">00</div>
+        <div class="hero-side-caption">BI QUERIES <span>THIS SESSION</span></div>
+        <span class="hero-side-footer">SYNTHETIC DATA · NO LIVE DATABASE</span>
+      </div>
+    </section>
+    <section class="metric-row" aria-label="Session metrics">
+      <article class="metric"><span class="metric-icon">▦</span><div><span class="metric-label">SYNTHETIC RECORDS</span><strong>06</strong><small>Illustrative only</small></div></article>
+      <article class="metric"><span class="metric-icon">◇</span><div><span class="metric-label">IDENTITIES</span><strong>02</strong><small>Different scopes</small></div></article>
+      <article class="metric"><span class="metric-icon">◉</span><div><span class="metric-label">DENIED QUERIES</span><strong id="metric-denied">00</strong><small>This session only</small></div></article>
+      <article class="metric"><span class="metric-icon">⬡</span><div><span class="metric-label">AUDIT EVENTS</span><strong id="metric-events">00</strong><small>In-memory</small></div></article>
+    </section>
+    <div class="section-title-row"><div><span class="section-kicker">01 / IDENTITY & SCOPES</span><h2>Who sees what.</h2></div></div>
+    <section class="panel" aria-label="Identity scopes">
+      <div id="identity-list" class="scenario-list"></div>
+    </section>
+    <div class="section-title-row"><div><span class="section-kicker">02 / QUERY WORKBENCH</span><h2>Ask a question.</h2></div></div>
+    <div class="lab-layout">
+      <aside class="scenario-panel panel">
+        <div class="panel-eyebrow"><span>CONTRAST CASES</span><span>02</span></div>
+        <h3>Run a pair</h3>
+        <p class="muted">Run the same customer-detail question as executive and analyst to show scope enforcement.</p>
+        <div class="audit-actions">
+          <button id="run-exec" type="button" class="button-primary">ASK AS EXECUTIVE</button>
+          <button id="run-analyst" type="button" class="button-outline">ASK AS ANALYST</button>
+        </div>
+        <div class="rail-note"><span aria-hidden="true">◎</span><p><strong>Audience challenge:</strong> switch identity or question. Denied queries return no rows.</p></div>
+      </aside>
+      <section class="workbench panel">
+        <div class="workbench-head">
+          <div><span class="workbench-kicker">ACTIVE QUERY <span id="request-id">/ QRY-001</span></span><h3 id="workbench-title">Secure BI query</h3><p id="scenario-copy" class="muted">Select an identity and question, then run.</p></div>
+          <span class="status-pill status-idle" id="decision-pill">READY</span>
+        </div>
+        <form id="query-form" class="request-controls" novalidate>
+          <label>ACTING IDENTITY<select id="user-select" name="user">
+            <option value="executive">Alice / Executive Sponsor</option><option value="analyst">Bob / BI Analyst</option>
+          </select></label>
+          <label>QUESTION<select id="question-select" name="question">
+            <option value="revenue-region">Total revenue by region</option><option value="top-customers">Top customers by revenue</option><option value="pipeline-stage">Open pipeline by stage</option>
+          </select></label>
+        </form>
+        <div class="action-bar"><button type="button" id="run-button" class="button-primary"><span class="button-spark" aria-hidden="true">▶</span> RUN QUERY</button><button type="button" id="propose-button" class="button-outline">PROPOSE FOLLOW-UP ACTION</button></div>
+        <div id="result" class="result result-idle" aria-live="polite" aria-atomic="true">
+          <div class="result-glyph" id="result-glyph">◇</div><div class="result-copy"><span class="result-overline">QUERY RESULT</span><h4 id="result-heading">Ready to query</h4><p id="result-reason">Nothing has been executed. Run a query.</p></div>
+        </div>
+        <div id="table-area" class="policy-checks" aria-label="Query table"><p class="empty-state">Run a query to view results and citations.</p></div>
+        <div id="citations" class="empty-state"></div>
+      </section>
+      <aside class="audit-panel panel">
+        <div class="panel-eyebrow"><span>OBSERVABILITY</span><span>LOCAL SESSION</span></div>
+        <h3>Audit evidence</h3>
+        <p class="muted">Every simulated query and proposed action is recorded in this browser tab.</p>
+        <div class="audit-total"><span>QUERY EVENTS</span><strong id="audit-count">00</strong><span>IN-MEMORY</span></div>
+        <div class="audit-list" id="audit-list" aria-live="polite"><div class="audit-empty"><span class="empty-orbit">◎</span><strong>No queries yet</strong><small>Queries appear here as they happen.</small></div></div>
+        <div class="audit-actions"><button id="download-audit" type="button" class="audit-button" disabled>EXPORT JSON <span aria-hidden="true">↓</span></button><button id="clear-audit" type="button" class="audit-button secondary" disabled>CLEAR</button></div>
+        <div class="data-note">SESSION DATA ONLY <span class="data-note-dot">●</span> EXPORT FILES ARE MARKED AS SIMULATED</div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
