@@ -279,26 +279,52 @@ $('brief-form')?.addEventListener('submit', async (event)=>{
   const name = $('contact-name').value.trim();
   const company = $('contact-company').value.trim();
   const topic = $('contact-focus').value;
-  const brief = 'DAEDORYX — Introductory enquiry\nName: ' + name + '\nOrganization: ' + company + '\nInterest: ' + topic + '\n\nPlease contact me to discuss DAEDORYX.';
   const status = $('form-status');
   status.className = 'form-status';
+  const submitButton = form.querySelector('button[type="submit"]');
+  const pendingLabel = currentLang === 'es' ? 'Enviando…' : 'Submitting…';
+  const originalLabel = submitButton ? submitButton.textContent : '';
+  if (submitButton) { submitButton.disabled = true; submitButton.textContent = pendingLabel; }
   try {
-    if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText(brief);
-    status.textContent = 'Enquiry copied. Paste it into your preferred communication channel. No data was sent.';
-    status.classList.add('success');
+    const response = await fetch('/api/demo-request', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({name, company, focus: topic, website: '', language: currentLang}),
+    });
+    const body = await response.json().catch(()=>({}));
+    if (response.ok && body.ok) {
+      status.textContent = body.message || (currentLang === 'es' ? 'Solicitud recibida.' : 'Request received.');
+      status.classList.add('success');
+      form.reset();
+      return;
+    }
+    throw new Error(body.message || 'Request failed');
   } catch {
-    const existing = $('brief-fallback');
-    const area = existing || document.createElement('textarea');
-    area.id = 'brief-fallback';
-    area.setAttribute('aria-label','Copy your enquiry manually');
-    area.value = brief;
-    area.readOnly = true;
-    area.style.minHeight = '120px';
-    if (!existing) form.appendChild(area);
-    area.focus(); area.select();
-    status.textContent = 'Automatic copy unavailable. Select and copy the text below manually. Nothing was transmitted.';
-    status.classList.add('error');
+    const brief = 'DAEDORYX — Introductory enquiry\nName: ' + name + '\nOrganization: ' + company + '\nInterest: ' + topic + '\n\nPlease contact me to discuss DAEDORYX.';
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(brief);
+      status.textContent = currentLang === 'es'
+        ? 'No se pudo enviar automáticamente. Copiamos tu solicitud al portapapeles: pégala en tu canal preferido.'
+        : 'Could not submit automatically. Your enquiry was copied to the clipboard — paste it into your preferred channel.';
+      status.classList.add('error');
+    } catch {
+      const existing = $('brief-fallback');
+      const area = existing || document.createElement('textarea');
+      area.id = 'brief-fallback';
+      area.setAttribute('aria-label','Copy your enquiry manually');
+      area.value = brief;
+      area.readOnly = true;
+      area.style.minHeight = '120px';
+      if (!existing) form.appendChild(area);
+      area.focus(); area.select();
+      status.textContent = currentLang === 'es'
+        ? 'No se pudo enviar ni copiar automáticamente. Selecciona y copia el texto de abajo.'
+        : 'Could not submit or copy automatically. Select and copy the text below.';
+      status.classList.add('error');
+    }
+  } finally {
+    if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalLabel; }
   }
 });
 
