@@ -64,13 +64,13 @@ const spanish = {
   'nav.platform': 'Plataforma', 'nav.security': 'Seguridad', 'nav.impact': 'Impacto', 'nav.solutions': 'Soluciones',
   'nav.governance': 'Controles', 'nav.deploy': 'Despliegue', 'nav.present': 'Presentar',
   'nav.demo': 'Solicitar demo ↗',
-  'hero.eyebrow': 'LA PLATAFORMA DE IA EMPRESARIAL SOBERANA',
+  'hero.eyebrow': 'LA PLATAFORMA AGÉNTICA SOBERANA',
   'hero.line1': 'Sé dueño de tu', 'hero.line2': 'inteligencia.', 'hero.line3': 'Controla tu', 'hero.line4': 'futuro.',
   'hero.tagline': 'Inteligencia soberana. Autonomía segura.',
-  'hero.desc': 'Reúne tus modelos de IA, el conocimiento de tu empresa, agentes autónomos, automatización y ciberseguridad en una sola plataforma gobernada, diseñada para desplegarse dentro de tu infraestructura, bajo tus políticas y tu control.',
+  'hero.desc': 'El cerebro empresarial que potencia a tus agentes de IA. Daedoryx conecta seguridad empresarial, seguridad agéntica y tus herramientas de negocio en una sola plataforma agéntica gobernada — desplegable como <strong>AI in a Box</strong>, enteramente dentro de tu infraestructura.',
   'hero.security': 'Tu inteligencia. Tus datos. Tu control.',
   'hero.cta1': 'Solicitar acceso anticipado', 'hero.cta2': 'Explorar el laboratorio',
-  'hero.note': 'Ciberdefensa empresarial + ejecución agéntica segura.',
+  'hero.note': 'Nuestra bandera: AI in a Box — totalmente soberano, totalmente tuyo.',
   'hero.illustration': 'Arquitectura conceptual · ilustración, no telemetría real',
   'hero.scroll': 'DESLIZA PARA EXPLORAR',
   'pill.1': 'Orquestar', 'pill.1d': 'Agentes especializados',
@@ -141,7 +141,7 @@ const spanish = {
   'pillars.h1': 'Humano en el bucle'
 };
 const originalMarkup = new Map(Array.from(document.querySelectorAll('[data-t]')).map((el) => [el, el.innerHTML]));
-const htmlKeys = new Set(['security.title','platform.title','impact.title','solutions.title','gov.title','deploy.title','contact.title','pillars.title','enterprise.title','waitlist.title','value.title','sovereignty.title']);
+const htmlKeys = new Set(['security.title','platform.title','impact.title','solutions.title','gov.title','deploy.title','contact.title','pillars.title','enterprise.title','waitlist.title','value.title','sovereignty.title','hero.desc']);
 
 function setLanguage(lang) {
   currentLang = lang === 'es' ? 'es' : 'en';
