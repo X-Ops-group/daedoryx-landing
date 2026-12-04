@@ -1,4 +1,37 @@
+# Preview / pre-publication: search-engine indexing stays disabled until
+# product, legal, and security review is complete (see docs/publication-gates.md).
+#
+# Social link-preview crawlers are explicitly allowed below so links shared on
+# LinkedIn, X/Twitter, Facebook, Slack, WhatsApp, Telegram and Discord render a
+# title/description/image card. These bots fetch Open Graph metadata once per
+# share — they do not index content for search results.
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Facebot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
 User-agent: *
 Disallow: /
-
-# Preview / pre-publication: enable indexing only after product, legal, and security review.
